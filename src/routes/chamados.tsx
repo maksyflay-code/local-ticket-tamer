@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { listAssignableOperators } from "@/lib/operators.functions";
 import { authHeaders } from "@/lib/server-call";
 import { getSlaMap, calcSla, formatHorasRestantes, type SlaMap } from "@/lib/sla";
+import { validarChamadoParaSalvar } from "@/lib/chamados-validacao";
 import { triggerPushForChamado } from "@/lib/push.functions";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
@@ -279,7 +280,8 @@ function ChamadosPage() {
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canWrite) return toast.error("Você não tem permissão para alterar chamados.");
-    if (!form.titulo) return toast.error("Título obrigatório");
+    const erroForm = validarChamadoParaSalvar(form, !form.id);
+    if (erroForm) return toast.error(erroForm);
     const payload: Record<string, unknown> = { ...form };
     delete payload.clientes;
     delete payload.id;
@@ -826,10 +828,10 @@ function ChamadosPage() {
                 </select>
               </div>
               <div>
-                <Lbl>Equipe responsável pelo reparo</Lbl>
-                <select value={form.equipe_reparo ?? ""} onChange={(e) => setForm({ ...form, equipe_reparo: e.target.value || null })}
+                <Lbl>{form.id ? "Equipe responsável pelo reparo" : "Equipe responsável pelo reparo *"}</Lbl>
+                <select required={!form.id} value={form.equipe_reparo ?? ""} onChange={(e) => setForm({ ...form, equipe_reparo: e.target.value || null })}
                   className="mt-1 w-full bg-background border border-border px-3 py-2 text-sm font-mono focus:outline-none focus:border-primary">
-                  <option value="">— Sem equipe —</option>
+                  <option value="">{form.id ? "— Sem equipe —" : "— Selecionar equipe —"}</option>
                   {clientes.map((c) => <option key={c.id} value={c.nome}>{c.nome}</option>)}
                 </select>
               </div>
