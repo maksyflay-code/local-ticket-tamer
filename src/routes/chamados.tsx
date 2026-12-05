@@ -29,6 +29,7 @@ type Chamado = {
   numero: number;
   codigo: string | null;
   cliente_id: string | null;
+  equipe_reparo?: string | null;
   titulo: string;
   descricao: string | null;
   categoria: string | null;
@@ -825,6 +826,14 @@ function ChamadosPage() {
                 </select>
               </div>
               <div>
+                <Lbl>Equipe responsável pelo reparo</Lbl>
+                <select value={form.equipe_reparo ?? ""} onChange={(e) => setForm({ ...form, equipe_reparo: e.target.value || null })}
+                  className="mt-1 w-full bg-background border border-border px-3 py-2 text-sm font-mono focus:outline-none focus:border-primary">
+                  <option value="">— Sem equipe —</option>
+                  {clientes.map((c) => <option key={c.id} value={c.nome}>{c.nome}</option>)}
+                </select>
+              </div>
+              <div>
                 <Lbl>Categoria</Lbl>
                 <input value={form.categoria ?? ""} onChange={(e) => setForm({ ...form, categoria: e.target.value })}
                   placeholder="Ex: Conexão, Financeiro, Instalação"
@@ -1335,6 +1344,7 @@ function DetailDrawer({ chamado, onClose, autor, operators, canWrite }: { chamad
 
           <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2">
             <Info icon={Building2} label="Cliente" value={chamado.clientes?.nome ?? "—"} />
+            <Info icon={Building2} label="Equipe do reparo" value={chamado.equipe_reparo ?? "—"} />
             <Info icon={Tag} label="Categoria" value={chamado.categoria ?? "—"} />
             <Info icon={AlertCircle} label="Tipo de problema" value={chamado.tipo_problema ?? "—"} />
             <Info icon={User} label="Responsável" value={chamado.tecnico_responsavel ?? (chamado.responsavel_id ? "atribuído" : "não atribuído")} />

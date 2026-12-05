@@ -4,4 +4,4 @@
 - [x] Validar regras em testes SQL isolados e fornecer comando de atualização.
 - [ ] Validar abertura de OS e baixa com usuário real na VM — sem acesso ao banco e à sessão da VM.
 - [x] Corrigir a execução interrompida das migrações e validar a regressão com Docker simulado.
-- [ ] Campo "Equipe responsável pelo reparo" na abertura de chamado (aguardando lista de equipes do usuário)
+- [ ] Estatísticas por equipe de reparo (opcional, após uso do campo)
