@@ -17,8 +17,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "IVI Telecom";
   const options = {
     body: data.body || "",
-    icon: "/favicon.ico",
-    badge: "/favicon.ico",
+    icon: "/favicon.png",
+    badge: "/favicon.png",
     tag: data.tag || "ivi-notification",
     data: { url: data.url || "/notificacoes" },
     renotify: true,
